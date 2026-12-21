@@ -50,10 +50,25 @@ footer{text-align:center;color:rgba(255,255,255,.75);font-size:13px;margin-top:2
   <h2 style="color:#0b6e4f;margin:10px 0">ফলাফল প্রকাশিত হবে<br>২৫ ডিসেম্বর ২০২৬, রাত ১২টায়</h2>
   <p style="color:#555;line-height:1.7">মেধা অন্বেষণ কুইজ প্রতিযোগিতা ২০২৬-এর ফলাফল ২৫ ডিসেম্বর রাত ১২টা থেকে এই লিঙ্কেই রেজিস্ট্রেশন নম্বর অথবা নাম দিয়ে দেখা যাবে। অনুগ্রহ করে অপেক্ষা করুন।</p>
   <p style="color:#0b6e4f;font-weight:700">— উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ</p>
+  <div style="margin-top:18px;border-top:1px solid #eee;padding-top:16px">
+    <p style="color:#888;font-size:14px">কর্তৃপক্ষের জন্য</p>
+    <input id="gatepass" type="password" placeholder="পাসওয়ার্ড" style="padding:10px 14px;border:1px solid #ccc;border-radius:10px;font-size:16px;text-align:center">
+    <button onclick="gateUnlock()" style="padding:10px 18px;border:0;border-radius:10px;background:#0b6e4f;color:#fff;font-size:16px;cursor:pointer">খুলুন</button>
+    <p id="gateerr" style="color:#c0392b;font-size:14px"></p>
+  </div>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var open=new Date('2026-12-25T00:00:00+06:00').getTime();
 if(Date.now()<open){document.querySelector('.wrap').style.display='none';document.getElementById('gate').style.display='block';}});
+async function gateUnlock(){
+  const v=document.getElementById('gatepass').value;
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex==='1a36598dd3bb59e2acfe96a09c76b9c5df4c3f6196aa1d0392da300721b9b19b'){
+    document.getElementById('gate').style.display='none';
+    document.querySelector('.wrap').style.display='';
+  }else{document.getElementById('gateerr').textContent='পাসওয়ার্ড ঠিক হয়নি';}
+}
 </script>
 <div class="wrap">
   <div class="head">
