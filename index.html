@@ -49,6 +49,12 @@ footer{text-align:center;color:rgba(255,255,255,.75);font-size:13px;margin-top:2
   <div style="font-size:52px">🕛</div>
   <h2 style="color:#0b6e4f;margin:10px 0">ফলাফল প্রকাশিত হবে<br>২৫ ডিসেম্বর ২০২৬, রাত ১২টায়</h2>
   <p style="color:#555;line-height:1.7">মেধা অন্বেষণ কুইজ প্রতিযোগিতা ২০২৬-এর ফলাফল ২৫ ডিসেম্বর রাত ১২টা থেকে এই লিঙ্কেই রেজিস্ট্রেশন নম্বর অথবা নাম দিয়ে দেখা যাবে। অনুগ্রহ করে অপেক্ষা করুন।</p>
+  <p style="color:#0b6e4f;font-weight:700;margin:18px 0 8px">ফলাফল প্রকাশ হতে আর বাকি</p>
+  <div style="display:flex;justify-content:center;gap:10px">
+    <div style="background:#0b6e4f;color:#fff;border-radius:14px;padding:14px 0;width:86px"><div id="cd-h" style="font-size:34px;font-weight:800;line-height:1">--</div><div style="font-size:14px;margin-top:6px">ঘণ্টা</div></div>
+    <div style="background:#0b6e4f;color:#fff;border-radius:14px;padding:14px 0;width:86px"><div id="cd-m" style="font-size:34px;font-weight:800;line-height:1">--</div><div style="font-size:14px;margin-top:6px">মিনিট</div></div>
+    <div style="background:#0b6e4f;color:#fff;border-radius:14px;padding:14px 0;width:86px"><div id="cd-s" style="font-size:34px;font-weight:800;line-height:1">--</div><div style="font-size:14px;margin-top:6px">সেকেন্ড</div></div>
+  </div>
   <p style="color:#0b6e4f;font-weight:700">— উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ</p>
   <div style="margin-top:18px;border-top:1px solid #eee;padding-top:16px">
     <p style="color:#888;font-size:14px">কর্তৃপক্ষের জন্য</p>
@@ -59,7 +65,15 @@ footer{text-align:center;color:rgba(255,255,255,.75);font-size:13px;margin-top:2
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var open=new Date('2026-12-25T00:00:00+06:00').getTime();
-if(Date.now()<open){document.querySelector('.wrap').style.display='none';document.getElementById('gate').style.display='block';}});
+if(Date.now()<open){document.querySelector('.wrap').style.display='none';document.getElementById('gate').style.display='block';
+var bn=function(n){return String(n).padStart(2,'0').replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});};
+var tick=function(){var left=open-Date.now();
+if(left<=0){location.reload();return;}
+var s=Math.floor(left/1000);
+document.getElementById('cd-h').textContent=bn(Math.floor(s/3600));
+document.getElementById('cd-m').textContent=bn(Math.floor(s%3600/60));
+document.getElementById('cd-s').textContent=bn(s%60);};
+tick();setInterval(tick,1000);}});
 async function gateUnlock(){
   const v=document.getElementById('gatepass').value;
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
